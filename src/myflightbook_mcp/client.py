@@ -76,6 +76,10 @@ class MFBClient:
             le["FlightStart"] = flight["flight_start"]
         if flight.get("flight_end"):
             le["FlightEnd"] = flight["flight_end"]
+        if flight.get("engine_start"):
+            le["EngineStart"] = flight["engine_start"]
+        if flight.get("engine_end"):
+            le["EngineEnd"] = flight["engine_end"]
         return le
 
     @staticmethod
@@ -189,6 +193,7 @@ class MFBClient:
           night_landings (int, optional),
           comment (str, optional),
           flight_start (str ISO UTC, optional), flight_end (str ISO UTC, optional),
+          engine_start (str ISO UTC, optional), engine_end (str ISO UTC, optional),
           is_public (bool, optional, default False),
           custom_properties (list of {"prop_id": int, "value": str|int|float|bool})
         Returns MFB-assigned FlightID (int).

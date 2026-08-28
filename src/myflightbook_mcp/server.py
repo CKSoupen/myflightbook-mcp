@@ -75,6 +75,7 @@ def add_flight(flight: dict, access_token: str | None = None) -> int:
       route (str e.g. "FAJS-FZAA"), landings (int), full_stop_landings (int),
       night_landings (int, optional), comment (str, optional),
       flight_start (str ISO UTC, optional), flight_end (str ISO UTC, optional),
+      engine_start (str ISO UTC, optional), engine_end (str ISO UTC, optional),
       is_public (bool, optional, default False),
       custom_properties (list of {"prop_id": int, "value": str|int|float|bool}).
     Returns MFB-assigned FlightID (int).
@@ -99,7 +100,7 @@ def get_flights(
 def check_flight(flight: dict, access_token: str | None = None) -> dict:
     """
     Validate a flight entry before committing. Same flight dict shape as add_flight
-    (including cross_country, night, imc, approaches).
+    (including cross_country, night, imc, approaches, flight_start, flight_end, engine_start, engine_end).
     Returns {"valid": bool, "messages": list[str]}.
     Empty messages list means the flight passed validation.
     access_token: MFB OAuth2 bearer token. If omitted, reads MFB_ACCESS_TOKEN env var.
@@ -111,7 +112,7 @@ def check_flight(flight: dict, access_token: str | None = None) -> dict:
 def create_pending_flight(flight: dict, access_token: str | None = None) -> str:
     """
     Schedule a pending (future) flight. Same flight dict shape as add_flight
-    (including cross_country, night, imc, approaches).
+    (including cross_country, night, imc, approaches, flight_start, flight_end, engine_start, engine_end).
     Returns the MFB-assigned PendingID (string UUID).
     access_token: MFB OAuth2 bearer token. If omitted, reads MFB_ACCESS_TOKEN env var.
     """
@@ -135,7 +136,7 @@ def update_pending_flight(
     """
     Update an existing pending flight (e.g. add actuals before committing).
     pending_id: PendingID returned by create_pending_flight.
-    flight: same dict shape as add_flight (including cross_country, night, imc, approaches).
+    flight: same dict shape as add_flight (including cross_country, night, imc, approaches, flight_start, flight_end, engine_start, engine_end).
     access_token: MFB OAuth2 bearer token. If omitted, reads MFB_ACCESS_TOKEN env var.
     """
     MFBClient(_resolve_token(access_token)).update_pending_flight(pending_id, flight)
